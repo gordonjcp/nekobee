@@ -63,11 +63,11 @@ GError *gerror;
 
 static GtkWidgetClass *parent_class = NULL;
 
-guint gtk_knob_get_type(void) {
-  static guint knob_type = 0;
+GtkType gtk_knob_get_type(void) {
+  static GtkType knob_type = 0;
 
   if (!knob_type) {
-    GtkTypeInfo knob_info = {
+    static const GtkTypeInfo knob_info = {
       "GtkKnob",
       sizeof (GtkKnob),
       sizeof (GtkKnobClass),
@@ -75,6 +75,7 @@ guint gtk_knob_get_type(void) {
       (GtkObjectInitFunc) gtk_knob_init,
       NULL,
       NULL,
+      (GtkClassInitFunc) NULL,
     };
 
     knob_type = gtk_type_unique(gtk_widget_get_type(), &knob_info);
